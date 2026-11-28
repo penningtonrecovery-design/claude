@@ -1,0 +1,32 @@
+{
+  "name": "Brand Name",
+  "slug": "brand-slug",
+  "timezone": "America/New_York",
+  "website": "",
+  "platforms": {
+    "twitter": { "accountId": "" },
+    "linkedin": { "accountId": "", "pageId": "" },
+    "facebook": { "accountId": "", "pageId": "" },
+    "instagram": { "accountId": "" },
+    "threads": { "accountId": "" },
+    "bluesky": { "accountId": "" },
+    "tiktok": {
+      "accountId": "",
+      "defaults": { "privacyLevel": "PUBLIC_TO_EVERYONE" }
+    },
+    "pinterest": { "accountId": "", "boardId": "" },
+    "youtube": {
+      "accountId": "",
+      "defaults": { "privacyStatus": "public", "shouldNotifySubscribers": true, "isMadeForKids": false }
+    }
+  },
+  "schedule": {
+    "postsPerWeek": { "linkedin": 3, "twitter": 5, "instagram": 3 },
+    "preferredTimes": { "default": ["09:00", "12:30"], "linkedin": ["08:30"] },
+    "blackoutDates": []
+  },
+  "visuals": {
+    "preferredTemplateIds": [],
+    "imageStyle": ""
+  }
+}
