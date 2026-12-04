@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { AuthShell, inputClass, Notice, NotConfigured, primaryButtonClass } from "@/components/auth-shell";
 import { createClient, supabaseConfigured } from "@/lib/supabase/client";
+import { friendlyAuthError } from "@/lib/auth/messages";
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState("");
@@ -20,7 +21,7 @@ export default function ResetPasswordPage() {
       redirectTo: `${window.location.origin}/auth/callback?next=/update-password`,
     });
     setBusy(false);
-    if (error) setError("We couldn't send that email. Please wait a minute and try again.");
+    if (error) setError(friendlyAuthError(error));
     else setDone(true);
   }
 
