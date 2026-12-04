@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { inputClass, Notice, NotConfigured, primaryButtonClass } from "@/components/auth-shell";
+import { EXISTING_ACCOUNT_MESSAGE, friendlyAuthError, isExistingAccountSignup } from "@/lib/auth/messages";
 import { safeNextPath } from "@/lib/auth/redirect";
 import { createClient, supabaseConfigured } from "@/lib/supabase/client";
 
@@ -59,12 +60,17 @@ export function LoginForm() {
         if (data.session) {
           router.replace(next);
           router.refresh();
+        } else if (isExistingAccountSignup(data.user)) {
+          // No email was sent; point him to signing in instead.
+          setAction("signin");
+          setPassword("");
+          setError(EXISTING_ACCOUNT_MESSAGE);
         } else {
           setSent(`Check ${email} for a link to confirm your address, then you're in.`);
         }
       }
     } catch (err) {
-      setError(friendlyError(err));
+      setError(friendlyAuthError(err));
     } finally {
       setBusy(false);
     }
@@ -166,12 +172,3 @@ export function LoginForm() {
   );
 }
 
-function friendlyError(err: unknown): string {
-  const message = err instanceof Error ? err.message : "";
-  if (/invalid login credentials/i.test(message)) return "That email and password don't match.";
-  if (/email not confirmed/i.test(message)) return "Please confirm your email first. Check your inbox for the link.";
-  if (/rate limit|too many/i.test(message)) return "Too many attempts. Please wait a minute and try again.";
-  if (/already registered/i.test(message)) return "There's already an account with that email. Try signing in.";
-  if (/password/i.test(message)) return message;
-  return "Something went wrong. Please try again.";
-}
