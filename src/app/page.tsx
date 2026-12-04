@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
@@ -32,13 +33,28 @@ export default function Home() {
       </SiteHeader>
 
       <main className="flex-1">
-        <section className="lamplight">
-          <div className="mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
+        <section className="relative isolate overflow-hidden">
+          {/* AI-generated photo (no real people): a Black father and son walking away hand in hand along a beach. */}
+          <Image
+            src="/landing/father-son-beach.webp"
+            alt="A Black father and his young son walking hand in hand along a beach at sunset"
+            fill
+            priority
+            sizes="100vw"
+            className="-z-20 object-cover object-[72%_center]"
+          />
+          {/* Darkens the photo behind the words so they stay easy to read. */}
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-ink/75 sm:bg-transparent sm:bg-[linear-gradient(90deg,var(--color-ink)_0%,rgb(21_17_14/0.88)_38%,rgb(21_17_14/0.35)_70%,rgb(21_17_14/0.1)_100%)]"
+          />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-ink to-transparent" />
+          <div className="mx-auto max-w-6xl px-4 pb-24 pt-16 sm:px-6 sm:pb-32 sm:pt-24">
             <p className="mb-5 text-sm uppercase tracking-[0.2em] text-brass">For men, 18 and over</p>
-            <h1 className="max-w-3xl font-serif text-4xl leading-[1.1] text-cream sm:text-6xl">
+            <h1 className="max-w-xl font-serif text-4xl leading-[1.1] text-cream sm:text-6xl">
               A steady voice in your corner.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sand">
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-sand">
               Fatherly Friend is a warm, wise AI companion for men who grew up without the
               guidance they needed, whether your father was absent, or there but out of reach.
               A private place to think out loud, understand yourself, and build the life you want.

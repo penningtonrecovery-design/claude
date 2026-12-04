@@ -1,14 +1,24 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Wordmark, HelpNowLink } from "@/components/site-chrome";
 
 export function AuthShell({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
-    <div className="lamplight flex min-h-screen flex-col">
+    <div className="relative isolate flex min-h-screen flex-col overflow-hidden">
+      {/* The same AI-generated beach photo as the opening page, darkened behind the form. */}
+      <Image
+        src="/landing/father-son-beach.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover object-[68%_center]"
+      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-ink/70" />
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Wordmark />
         <HelpNowLink />
       </header>
-      <main className="flex flex-1 items-start justify-center px-4 pb-16 pt-8 sm:pt-16">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 items-start justify-center px-4 pb-16 pt-8 sm:px-6 sm:pt-16 lg:justify-start">
         <div className="w-full max-w-md rounded-2xl border border-line bg-ink-2/90 p-6 shadow-2xl shadow-black/40 sm:p-8">
           <h1 className="font-serif text-3xl text-cream">{title}</h1>
           {intro && <p className="mt-3 leading-relaxed text-sand">{intro}</p>}
