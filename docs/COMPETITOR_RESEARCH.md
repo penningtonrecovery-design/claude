@@ -127,6 +127,85 @@ It uses the same voice and settings.
 > you, or the people you love, get real help. That's strength, too. I'm Fatherly Friend, an AI,
 > here whenever you want someone to talk it through with.
 
+### Number seven: how to make friends
+
+Saved at [marketing/voiceover-07-how-to-make-friends.mp3](marketing/voiceover-07-how-to-make-friends.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number seven: how to make real friends. Somewhere after
+> school, most men stop making new ones. Then one day you look up and you're on your own.
+> Friendship needs a reason to keep showing up. A weekly game. A gym. A Saturday project. When you
+> meet a good one, be the one who texts first. "Want to grab a bite Thursday?" It feels awkward.
+> Do it anyway. Then go a little deeper than sports and weather. Ask how he's really doing. Most
+> men are waiting for someone else to go first, son. Be that man. I'm Fatherly Friend, an AI, here
+> whenever you want someone to talk it through with.
+
+### Number eight: how to get through a breakup
+
+Saved at [marketing/voiceover-08-how-to-get-through-a-breakup.mp3](marketing/voiceover-08-how-to-get-through-a-breakup.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number eight: how to get through a breakup. It hurts. Let it.
+> You don't have to be fine by Monday. Keep your days simple. Get up. Eat a real meal. Get
+> outside, even for a walk. Put the phone down at night. Don't check her pages, and don't send
+> that late text. Lean on your people. Tell one friend the truth about how you're doing. When
+> you're ready, ask what you learned, not who was to blame. This chapter ending isn't the end of
+> your story, son. I'm Fatherly Friend, an AI, here whenever you want someone to talk it through
+> with.
+
+### Number nine: how to talk to your father
+
+Saved at [marketing/voiceover-09-how-to-talk-to-your-father.mp3](marketing/voiceover-09-how-to-talk-to-your-father.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number nine: how to talk to your own father. Maybe he's still
+> around, and there's a lot left unsaid. You don't have to fix everything in one talk. Start
+> small. A call. A coffee. Say what's true for you, without a list of charges. "I wish we'd been
+> closer. I'd like to try." He may not give you what you need. Some fathers can't. That's about
+> his limits, not your worth. And if talking to him isn't safe or healthy, you're allowed to keep
+> your distance, son. Peace counts too. I'm Fatherly Friend, an AI, here whenever you want someone
+> to talk it through with.
+
+### Number ten: how to handle a job interview
+
+Saved at [marketing/voiceover-10-how-to-handle-a-job-interview.mp3](marketing/voiceover-10-how-to-handle-a-job-interview.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number ten: how to handle a job interview. Show up ten minutes
+> early, dressed a notch above the job. Firm handshake, look them in the eye, use their name.
+> Before you go, learn three things about the company, and have one story ready about a problem
+> you solved. When you don't know something, say so, then say how you'd find out. Honesty beats
+> bluffing. At the end, ask a real question. "What does a great first year look like here?" Then
+> send a short thank-you note that same day. They're not just hiring skills, son. They're hiring a
+> man they can count on. I'm Fatherly Friend, an AI, here whenever you want someone to talk it
+> through with.
+
+### Number eleven: how to look after your health
+
+Saved at [marketing/voiceover-11-how-to-look-after-your-health.mp3](marketing/voiceover-11-how-to-look-after-your-health.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number eleven: how to look after your health. A lot of men
+> only see a doctor when something breaks. Don't wait for that. Get a checkup once a year. Know
+> your blood pressure. Tell the truth about how you're sleeping and drinking. Move your body most
+> days. A brisk walk counts. Drink water. Eat something green. Go to bed at a decent hour. And
+> your mind is part of your health. If you've felt low for weeks, say so. Taking care of yourself
+> isn't selfish, son. The people who love you need you around. I'm Fatherly Friend, an AI, here
+> whenever you want someone to talk it through with.
+
+### Number twelve: how to handle grief
+
+Saved at [marketing/voiceover-12-how-to-handle-grief.mp3](marketing/voiceover-12-how-to-handle-grief.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number twelve: how to handle grief. When you lose someone,
+> there's no right way to feel. Sad, numb, angry. It's all grief. Men are often told to be strong
+> and get back to work. You can do both. Work, and still grieve. Say their name. Tell the stories.
+> Let yourself cry when it comes. Some days will be fine, and then a song will flatten you. That's
+> normal. If the weight doesn't lift, or you start to feel hopeless, reach out to someone. You
+> don't have to carry it alone. Grief is love with nowhere to go, son. Give it somewhere. I'm
+> Fatherly Friend, an AI, here whenever you want someone to talk it through with.
+
 ## Possible partners
 
 People's names are left out of this public repo on purpose. Look them up on LinkedIn by
