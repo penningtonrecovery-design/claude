@@ -102,6 +102,18 @@ It uses the same voice and settings.
 > rich, son. It's about sleeping at night. I'm Fatherly Friend, an AI, here whenever you want
 > someone to talk it through with.
 
+### Number five: how to be a dad
+
+Saved at [marketing/voiceover-05-how-to-be-a-dad.mp3](marketing/voiceover-05-how-to-be-a-dad.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number five: how to be a dad. Maybe you never had one to copy.
+> So you're scared you'll get it wrong. Here's the thing, son. Caring that much is already a good
+> start. Show up. Not just for the big moments. The car rides. The boring Tuesday nights. When you
+> mess up, and you will, say so. "I got that wrong. I'm sorry." Your kids learn more from watching
+> you fix it than from you being perfect. You don't need a map. You just need to keep showing up.
+> I'm Fatherly Friend, an AI, here whenever you want someone to talk it through with.
+
 ## Possible partners
 
 People's names are left out of this public repo on purpose. Look them up on LinkedIn by
