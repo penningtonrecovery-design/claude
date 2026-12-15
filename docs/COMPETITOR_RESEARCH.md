@@ -55,7 +55,8 @@ The first in a "Things your dad never taught you" series, for TikTok and Reels. 
 It was generated with MiniMax Speech 2.8 HD (about $0.05 per take) in two voices:
 `English_Gentle-voiced_man` (warm, American; the recommended one) and
 `English_Deep-VoicedGentleman` (wiser, British). Both used speed 0.9, pitch -1 and the "calm"
-emotion. The audio links expire after 24 hours. To make it again:
+emotion. The gentle-voiced take is saved at
+[marketing/voiceover-01-how-to-apologize.mp3](marketing/voiceover-01-how-to-apologize.mp3). To make it again:
 
 ```bash
 treg call minimax.voice-gen.speech-2-8-hd --method POST --data '{"model":"speech-2.8-hd",
