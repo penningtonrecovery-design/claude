@@ -1,0 +1,87 @@
+# Competitor and partner research
+
+Pulled on 2026-12-15 through treg. US data. Traffic and ad-spend figures are third-party
+estimates (DataForSEO, SpyFu), good for comparing sites with each other, not exact counts.
+See also [KEYWORD_RESEARCH.md](KEYWORD_RESEARCH.md).
+
+## Competitors
+
+| | US Google traffic/mo | Google ad spend | Facebook/Instagram ads |
+| --- | ---: | --- | --- |
+| Character.AI | ~172,000 | none seen | not checked |
+| Nomi | ~26,000 | none seen | not checked |
+| Replika | ~15,000 | ~$7,000/mo | 23 running |
+| Kindroid | ~14,000 | none seen | not checked |
+| Pi (pi.ai) | ~2,600 | ~$64,000/mo | lookup failed |
+| Kings Community | no website | none | none running |
+| Movember | ~6,300 | none | not checked |
+| HeadsUpGuys | ~3,700 | none | not checked |
+
+### What each one is doing
+
+- **Pi buys its traffic.** It spends heavily on Google ads but has little unpaid search traffic.
+  The Facebook ad lookup matched an unrelated fitness app, so we have no data on its social ads.
+- **Replika sells customization, not help.** All 23 current ads (started 25 Nov to 13 Dec 2026)
+  carry the same message: "Pick their look, voice and name. Your AI friend, your casting call."
+  The headlines are "The AI friends are talking", "Can't sleep?" and "Meet Replika, your cozy AI
+  companion." They run on Facebook, Instagram, WhatsApp and Threads.
+- **Kings Community (JR Harvey) is the closest match to our audience.** It is social-only: TikTok,
+  Instagram (@kings__community) and Facebook, with no website and no paid ads. Every post funnels
+  to "DM me 'Awaken'" to apply for mentorship. Its men's-mental-health TikToks reach 100K to 1.3M
+  views.
+- **Character.AI, Nomi and Kindroid** are roleplay and relationship apps. On TikTok their content
+  is "rating Character.AI alternatives" and AI-girlfriend videos.
+
+### Where Fatherly Friend can stand apart
+
+- Nobody is advertising on the father-wound or fatherless angle. This matches the cheap ad costs in
+  the keyword research.
+- No competitor offers a warm, steady older voice. Replika is about building a character, Pi is a
+  general assistant, and Kings Community is a younger mentorship pitch.
+- Keep clear of the "AI companion" crowd's romance and roleplay framing.
+
+## Voiceover sample
+
+The first in a "Things your dad never taught you" series, for TikTok and Reels. It takes about
+45 seconds to read.
+
+> Things your dad never taught you. Number one: how to apologize. Not the quick "sorry" you mumble
+> to make it go away. A real one. Say what you did, plain and simple. "I was short with you, and
+> that wasn't fair." Don't add "but." The minute you say "but," you've taken it back. Then ask what
+> would make it right, and actually listen. It feels small, son. It isn't. It's one of the
+> strongest things a man can do. I'm Fatherly Friend, an AI, here whenever you want someone to
+> talk it through with.
+
+It was generated with MiniMax Speech 2.8 HD (about $0.05 per take) in two voices:
+`English_Gentle-voiced_man` (warm, American; the recommended one) and
+`English_Deep-VoicedGentleman` (wiser, British). Both used speed 0.9, pitch -1 and the "calm"
+emotion. The audio links expire after 24 hours. To make it again:
+
+```bash
+treg call minimax.voice-gen.speech-2-8-hd --method POST --data '{"model":"speech-2.8-hd",
+  "text":"…","stream":false,"output_format":"url","language_boost":"English",
+  "voice_setting":{"voice_id":"English_Gentle-voiced_man","speed":0.9,"vol":1,"pitch":-1,"emotion":"calm"},
+  "audio_setting":{"sample_rate":44100,"bitrate":128000,"format":"mp3","channel":1}}'
+```
+
+## Possible partners
+
+People's names are left out of this public repo on purpose. Look them up on LinkedIn by
+organization and role, or rerun the search below.
+
+| Organization | Roles to approach | Why |
+| --- | --- | --- |
+| Movember | Director of Partnerships (US, New York); Global Director of Partnerships | Largest men's health charity; has a partnerships team |
+| HeadsUpGuys | Community Engagement & Partnerships | Men's depression resource; fits our referral and safety needs |
+| National Fatherhood Initiative (fatherhood.org) | Program Success Director; Director of Military Programming | Fatherhood focus; the military program fits men without father figures |
+| Men's Health Network | Chief Executive; Partnerships Advisor | US men's health advocacy group |
+
+Check every contact against their current LinkedIn profile before reaching out. Directory data
+goes out of date.
+
+```bash
+treg call treg.people.search --method POST --header 'X-Treg-Route-Max-Cost: 0.02' \
+  --data '{"company_domain":"movember.com","title":["partnerships","director"],"limit":6}'
+```
+
+Cost of this research: about $0.15.
