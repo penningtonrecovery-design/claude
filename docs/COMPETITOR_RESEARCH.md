@@ -77,6 +77,18 @@ It uses the same voice and settings.
 > weakness, son. It's how strong men stay standing. I'm Fatherly Friend, an AI, here whenever you
 > want someone to talk it through with.
 
+### Number three: how to say no
+
+Saved at [marketing/voiceover-03-how-to-say-no.mp3](marketing/voiceover-03-how-to-say-no.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number three: how to say no. If you grew up keeping the peace,
+> "yes" probably comes out before you've even thought about it. Then you're stretched thin and
+> quietly angry. Try this. "Thanks for thinking of me, but I can't take that on." No long excuse.
+> The more you explain, the more it sounds like a door left open. If you need time, say "Let me
+> get back to you," and mean it. A good no protects your yes, son. People trust a man whose word
+> holds. I'm Fatherly Friend, an AI, here whenever you want someone to talk it through with.
+
 ## Possible partners
 
 People's names are left out of this public repo on purpose. Look them up on LinkedIn by
