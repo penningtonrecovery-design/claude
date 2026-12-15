@@ -65,6 +65,18 @@ treg call minimax.voice-gen.speech-2-8-hd --method POST --data '{"model":"speech
   "audio_setting":{"sample_rate":44100,"bitrate":128000,"format":"mp3","channel":1}}'
 ```
 
+### Number two: how to ask for help
+
+Saved at [marketing/voiceover-02-how-to-ask-for-help.mp3](marketing/voiceover-02-how-to-ask-for-help.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number two: how to ask for help. Somewhere along the way you
+> learned that a man handles it alone. He doesn't. Not the strong ones, anyway. Keep it short and
+> honest. "I'm having a rough stretch. Can we talk this week?" That's it. You don't owe anyone the
+> whole story up front. Pick one person. Say it out loud. Let them show up for you. Asking isn't
+> weakness, son. It's how strong men stay standing. I'm Fatherly Friend, an AI, here whenever you
+> want someone to talk it through with.
+
 ## Possible partners
 
 People's names are left out of this public repo on purpose. Look them up on LinkedIn by
