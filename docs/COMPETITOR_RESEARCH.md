@@ -114,6 +114,19 @@ It uses the same voice and settings.
 > you fix it than from you being perfect. You don't need a map. You just need to keep showing up.
 > I'm Fatherly Friend, an AI, here whenever you want someone to talk it through with.
 
+### Number six: how to handle anger
+
+Saved at [marketing/voiceover-06-how-to-handle-anger.mp3](marketing/voiceover-06-how-to-handle-anger.mp3).
+It uses the same voice and settings.
+
+> Things your dad never taught you. Number six: how to handle anger. Anger isn't the enemy, son.
+> It's a signal that something matters to you. The trouble starts when it drives and you ride
+> along. When you feel it rising, step away. Walk around the block. Breathe slow, longer out than
+> in. Say "I need ten minutes," and come back when you can talk, not shout. Then ask what's
+> underneath. Usually it's hurt, or fear, or feeling disrespected. And if your anger ever scares
+> you, or the people you love, get real help. That's strength, too. I'm Fatherly Friend, an AI,
+> here whenever you want someone to talk it through with.
+
 ## Possible partners
 
 People's names are left out of this public repo on purpose. Look them up on LinkedIn by
