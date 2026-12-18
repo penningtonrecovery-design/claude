@@ -6,32 +6,34 @@ app starts calls with that agent; it doesn't create or change the agent itself.
 ## 1. Create the agent
 
 1. In the Retell dashboard, create a new agent using Retell's built-in LLM (single prompt).
-2. Paste the persona prompt as the agent's prompt. Print it with:
+   Current choice: **GPT 6 Sol** (see `decisions/log.md`, 2026-12-18).
+2. Paste the voice prompt as the agent's prompt. Print it with:
 
    ```bash
    npm run voice-prompt
    ```
 
-   This is the same prompt the text conversation uses, from
-   `src/lib/persona/system-prompt.ts`. Re-paste it whenever that file changes.
-3. Add this line at the end of the prompt so the agent uses the name the man chose:
+   It is built by `buildVoiceAgentPrompt()` in `src/lib/persona/system-prompt.ts`: the same
+   persona the text conversation uses, plus voice-only speaking guidance
+   (`VOICE_CALL_STYLE`), the `{{user_name}}` and `{{preferences}}` lines, and a closing
+   reminder that the safety guidance comes first. Re-paste it whenever that file changes.
 
-   ```
-   The man's preferred name is {{user_name}}. If it is "friend", he hasn't shared a name; don't ask for one.
-   ```
-
-   The app sends `user_name` as a dynamic variable when it starts each call.
-   Also add this line, so voice calls follow the preferences he set in Settings:
-
-   ```
-   {{preferences}}
-   ```
-
-   The app fills it with his style preferences (and life context, only if memory is on),
-   or "No special preferences." Reviewed knowledge-base entries are not sent to voice
-   calls yet: they are chosen per message, which needs Retell's custom LLM integration.
-4. Set a short, warm opening line, for example:
+   The app fills the two dynamic variables when it starts each call: `user_name` is his
+   first name, tidied up (`friendlyName()`), or "friend" if he gave none; `preferences` is
+   his style preferences (and life context, only if memory is on), or "No special
+   preferences." Reviewed knowledge-base entries are not sent to voice calls yet: they are
+   chosen per message, which needs Retell's custom LLM integration.
+3. Set the opening line:
    *"Hello, {{user_name}}. I'm glad you're here. What's on your mind today?"*
+4. Speaking settings, so he doesn't cut himself off at every small sound and listens
+   like a person: interruption sensitivity **0.6**, responsiveness **0.8**, backchannel
+   **on** (frequency 0.5; words "mm-hm", "I see", "mm", "go on", "right"), voice speed
+   **0.92**, one gentle check-in after 12 seconds of silence, end the call after 5 minutes
+   of silence.
+
+Retell won't edit a published agent's prompt or swap its prompt for another. To change
+either, create a new agent with the new settings, publish it, and put its ID in
+`RETELL_AGENT_ID` (then redeploy).
 
 ## 2. Choose the voice
 

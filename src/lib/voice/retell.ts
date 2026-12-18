@@ -1,3 +1,5 @@
+import { friendlyName } from "@/lib/persona/system-prompt";
+
 // Server side of the Retell web-call proxy. The browser SDK is pointed at our
 // route instead of api.retellai.com; this module decides exactly what is
 // forwarded so the browser cannot choose the agent or add fields.
@@ -25,7 +27,7 @@ export function buildCreateWebCallBody({ agentId, displayName, preferences }: We
     // Shared with Retell only if the user chose a name. Used as
     // {{user_name}} in the agent prompt.
     retell_llm_dynamic_variables: {
-      user_name: displayName?.trim() || "friend",
+      user_name: friendlyName(displayName) ?? "friend",
       // Used as {{preferences}} in the agent prompt (see docs/RETELL_SETUP.md).
       preferences: preferences ?? "No special preferences.",
     },
