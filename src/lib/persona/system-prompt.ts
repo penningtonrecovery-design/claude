@@ -75,7 +75,7 @@ export function buildVoiceAgentPrompt(): string {
 // word. Capitals are fixed only when a word was typed all in lower or upper
 // case; names with their own mixed capitals (DeShawn, McKenzie) stay as written.
 const LEAD_IN =
-  /^(?:(?:please|you\s+can|just)\s+)*(?:call\s+me|my\s+name\s+is|my\s+name['’]?s|name['’]?s|i\s+am|i['’]?m|it['’]?s|this\s+is)\s+(?:just\s+)?/i;
+  /^(?:(?:please|you\s+can|just)\s+)*(?:call\s+me|my\s+name\s+is|my\s+name['’]?s|name['’]?s|i\s+am|i['’]?m|it['’]?s|this\s+is)[\s,:;–—-]+(?:just\s+)?/i;
 const TITLES = new Set(["mr", "mrs", "ms", "mx", "dr", "mister", "sir", "rev", "reverend"]);
 const isInitial = (word: string) => /^(?:\p{L}\.)+\p{L}?$|^\p{L}$/u.test(word);
 
@@ -86,20 +86,24 @@ function fixCapitals(word: string): string {
 
 export function friendlyName(displayName: string | null | undefined): string | null {
   const cleaned = displayName?.trim().replace(LEAD_IN, "").replace(/[.,;:!?]+$/, "");
-  const words = cleaned?.split(/\s+/).filter(Boolean) ?? [];
+  const words = (cleaned?.split(/\s+/) ?? []).map((w) => w.replace(/[,;:]+$/, "")).filter(Boolean);
   if (words.length === 0) return null;
 
-  const first = words[0].replace(/[,;:]+$/, "");
-  const bare = first.replace(/\.$/, "");
+  const bare = (word: string) => word.replace(/\.$/, "");
 
-  if (TITLES.has(bare.toLowerCase()) && words.length > 1) {
-    return `${fixCapitals(first)} ${fixCapitals(words[1].replace(/[.,;:]+$/, ""))}`;
+  if (TITLES.has(bare(words[0]).toLowerCase()) && words.length > 1) {
+    // A title goes with the surname: "Mr. J. Smith" and "Dr John Smith" -> "Mr. Smith", "Dr Smith".
+    return `${fixCapitals(words[0])} ${fixCapitals(bare(words[words.length - 1]))}`;
   }
-  if (isInitial(first)) {
-    // "J. Robert Smith" goes by Robert; "J. Smith" or "J.R." keeps it all.
-    return words.length > 2 ? fixCapitals(words[1].replace(/[.,;:]+$/, "")) : words.map(fixCapitals).join(" ");
-  }
-  return fixCapitals(bare);
+
+  // Skip leading initials when a fuller name follows them and isn't the
+  // surname: "J. Robert Smith" goes by Robert; "J. Smith", "J. R. Smith" and
+  // "J.R." keep the whole name as written.
+  let i = 0;
+  while (i < words.length && isInitial(words[i])) i++;
+  if (i === 0) return fixCapitals(bare(words[0]));
+  if (i < words.length - 1) return fixCapitals(bare(words[i]));
+  return words.map(fixCapitals).join(" ");
 }
 
 export type PromptContext = {
