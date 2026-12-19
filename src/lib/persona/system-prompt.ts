@@ -67,19 +67,39 @@ export function buildVoiceAgentPrompt(): string {
 }
 
 // The name Fatherly Friend uses for him. Onboarding asks "What should I call
-// you?", but people often type their full name ("douglas w pennington"). A
-// grandfather would use the first name, so we take the first word and fix its
-// capitals when it was typed all in lower or upper case. Names with their own
-// mixed capitals (DeShawn, McKenzie) are left exactly as written.
+// you?", but people answer in many ways: a full name ("douglas w pennington"),
+// a sentence ("call me Doug", "my name is Douglas"), a title ("Mr. Pennington")
+// or an initial ("J. Robert Smith"). A grandfather would use the name he goes
+// by, so we drop a lead-in phrase, keep a title with the name after it, skip a
+// leading initial when a fuller name follows, and otherwise take the first
+// word. Capitals are fixed only when a word was typed all in lower or upper
+// case; names with their own mixed capitals (DeShawn, McKenzie) stay as written.
+const LEAD_IN =
+  /^(?:(?:please|you\s+can|just)\s+)*(?:call\s+me|my\s+name\s+is|my\s+name['’]?s|name['’]?s|i\s+am|i['’]?m|it['’]?s|this\s+is)\s+(?:just\s+)?/i;
+const TITLES = new Set(["mr", "mrs", "ms", "mx", "dr", "mister", "sir", "rev", "reverend"]);
+const isInitial = (word: string) => /^(?:\p{L}\.)+\p{L}?$|^\p{L}$/u.test(word);
+
+function fixCapitals(word: string): string {
+  if (word !== word.toLowerCase() && word !== word.toUpperCase()) return word;
+  return word.toLowerCase().replace(/(^|[-'’.])(\p{L})/gu, (_m, sep: string, ch: string) => sep + ch.toUpperCase());
+}
+
 export function friendlyName(displayName: string | null | undefined): string | null {
-  const first = displayName?.trim().split(/\s+/)[0]?.replace(/[.,;:]+$/, "");
-  if (!first) return null;
-  const allLower = first === first.toLowerCase();
-  const allUpper = first === first.toUpperCase();
-  if (!allLower && !allUpper) return first;
-  return first
-    .toLowerCase()
-    .replace(/(^|[-'])(\p{L})/gu, (_m, sep: string, ch: string) => sep + ch.toUpperCase());
+  const cleaned = displayName?.trim().replace(LEAD_IN, "").replace(/[.,;:!?]+$/, "");
+  const words = cleaned?.split(/\s+/).filter(Boolean) ?? [];
+  if (words.length === 0) return null;
+
+  const first = words[0].replace(/[,;:]+$/, "");
+  const bare = first.replace(/\.$/, "");
+
+  if (TITLES.has(bare.toLowerCase()) && words.length > 1) {
+    return `${fixCapitals(first)} ${fixCapitals(words[1].replace(/[.,;:]+$/, ""))}`;
+  }
+  if (isInitial(first)) {
+    // "J. Robert Smith" goes by Robert; "J. Smith" or "J.R." keeps it all.
+    return words.length > 2 ? fixCapitals(words[1].replace(/[.,;:]+$/, "")) : words.map(fixCapitals).join(" ");
+  }
+  return fixCapitals(bare);
 }
 
 export type PromptContext = {
