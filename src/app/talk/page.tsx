@@ -9,6 +9,7 @@ import { signKeepsakeUrl } from "@/lib/companion/keepsake";
 import { resolveCompanionView } from "@/lib/companion/options";
 import { getAiConfig, getVoiceConfig } from "@/lib/config";
 import { isReflectionDue } from "@/lib/growth/reflection";
+import { friendlyName } from "@/lib/persona/system-prompt";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { Conversation } from "./conversation";
 import { Onboarding } from "./onboarding";
@@ -58,7 +59,7 @@ async function TalkContent() {
         </Suspense>
       </div>
       <Conversation
-        displayName={profile.display_name}
+        displayName={friendlyName(profile.display_name)}
         voiceConfigured={getVoiceConfig() !== null}
         aiConfigured={getAiConfig() !== null}
         memoryEnabled={Boolean(profile.memory_enabled)}

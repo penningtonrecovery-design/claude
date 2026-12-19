@@ -13,6 +13,27 @@ describe("friendlyName", () => {
     ["o'neil", "O'Neil"],
     ["José", "José"],
     ["Doug,", "Doug"],
+    ["call me Doug", "Doug"],
+    ["Call me doug.", "Doug"],
+    ["my name is Douglas", "Douglas"],
+    ["My name’s Doug", "Doug"],
+    ["I'm Doug", "Doug"],
+    ["you can just call me Big Mike", "Big"],
+    ["Mr. Pennington", "Mr. Pennington"],
+    ["dr smith", "Dr Smith"],
+    ["J. Robert Smith", "Robert"],
+    ["J. Smith", "J. Smith"],
+    ["j.r.", "J.R"],
+    ["Call me, Doug", "Doug"],
+    ["My name is: Douglas", "Douglas"],
+    ["I'm - Doug", "Doug"],
+    ["J. R. Smith", "J. R. Smith"],
+    ["J. R. Robert Smith", "Robert"],
+    ["Mr. J. Smith", "Mr. Smith"],
+    ["Dr John Smith", "Dr Smith"],
+    ["Mr. T", "Mr. T"],
+    ["Imogen", "Imogen"],
+    ["Sir", "Sir"],
   ])("turns %j into %j", (input, expected) => {
     expect(friendlyName(input)).toBe(expected);
   });
@@ -21,6 +42,7 @@ describe("friendlyName", () => {
     expect(friendlyName("")).toBeNull();
     expect(friendlyName("   ")).toBeNull();
     expect(friendlyName(null)).toBeNull();
+    expect(friendlyName("call me")).toBe("Call");
   });
 
   it("is used for text chat and voice calls alike", () => {
